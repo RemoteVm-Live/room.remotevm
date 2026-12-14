@@ -761,7 +761,51 @@
                 font-size: 1.4rem;
             }
         }
-    </style>
+    
+/* RemoteVM Studio redesign-gpt: presentation-only overrides */
+:root{--studio-border:rgba(0,191,255,.22);--studio-surface:rgba(12,19,40,.78);--studio-focus:0 0 0 3px rgba(0,191,255,.2)}
+html{scroll-behavior:smooth}body{line-height:1.7}
+button,input,select,summary{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[role=tab]:focus-visible{outline:2px solid var(--neon-blue);outline-offset:3px;box-shadow:var(--studio-focus)}
+.container{border-radius:24px;box-shadow:0 18px 48px rgba(0,0,0,.22)}
+.light-mode .container{background:rgba(255,255,255,.88);border-color:rgba(0,128,255,.18);box-shadow:0 18px 48px rgba(15,23,42,.09)}
+.studio-header{min-height:76px;gap:16px;padding:12px 14px;margin:-1.5rem -1.5rem 1.8rem;border-bottom:1px solid var(--studio-border);background:rgba(2,8,24,.28);border-radius:22px 22px 0 0}
+.light-mode .studio-header{background:rgba(255,255,255,.58)}
+.studio-brand{gap:11px;min-width:0}.studio-logo{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid var(--studio-border);border-radius:13px;background:rgba(255,255,255,.045)}.studio-logo img{width:32px;height:32px;object-fit:contain}
+.studio-brand-copy{display:flex;flex-direction:column;line-height:1.25}.studio-brand-name{font-size:1.25rem;font-weight:800;letter-spacing:.06em;background:linear-gradient(90deg,var(--neon-blue),var(--neon-pink));-webkit-background-clip:text;background-clip:text;color:transparent}.studio-brand-caption{font-size:.72rem;opacity:.68;margin-top:4px}
+.studio-header-actions{flex-shrink:0}.studio-header .btn{width:42px;height:42px;min-height:42px;padding:0;border-radius:12px;background:rgba(255,255,255,.045)}.studio-menu-toggle{display:inline-flex}
+#roomCreationSection{padding:clamp(16px,3vw,28px);border:1px solid var(--studio-border);border-radius:18px;background:linear-gradient(145deg,rgba(0,191,255,.055),rgba(164,94,255,.045)),var(--studio-surface);box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.light-mode #roomCreationSection{background:linear-gradient(145deg,rgba(0,128,255,.045),rgba(164,94,255,.035)),rgba(255,255,255,.8);border-color:rgba(0,128,255,.18)}
+#roomCreationSection label.block{font-weight:700;margin-bottom:9px}
+#roomNameInput,#roomPasswordInput,#roomCreationSection select,#roomCreationSection input[type=number]{min-height:48px;width:100%;border:1px solid rgba(0,191,255,.28);border-image:none;border-radius:12px;padding:11px 14px;background:rgba(2,8,24,.52);box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.light-mode #roomNameInput,.light-mode #roomPasswordInput,.light-mode #roomCreationSection select,.light-mode #roomCreationSection input[type=number]{background:rgba(255,255,255,.9);border-color:rgba(0,128,255,.25)}
+#roomNameInput:focus,#roomPasswordInput:focus,#roomCreationSection select:focus,#roomCreationSection input[type=number]:focus{border-color:var(--neon-blue);box-shadow:var(--studio-focus)}
+#generateRoomNameBtn,#togglePasswordBtn,#generatePasswordBtn{min-width:48px;min-height:48px;border-radius:12px;padding:0 13px!important}
+#advancedSettingsDetails{margin-top:6px;border:1px solid rgba(164,94,255,.3)!important;border-radius:15px;background:rgba(164,94,255,.035)}
+#advancedSettingsDetails>summary{min-height:48px;padding:4px 2px;list-style:none}#advancedSettingsDetails>summary::-webkit-details-marker{display:none}
+.tab-buttons{display:flex;flex-wrap:wrap;gap:8px;padding:6px;border-radius:13px;background:rgba(0,0,0,.12)}
+.tab-button{flex:1 1 115px;min-height:42px;padding:9px 12px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:10px;transition:background .2s,border-color .2s,transform .2s}
+.tab-button:hover{background:rgba(0,191,255,.08)}.tab-button.active{background:rgba(0,191,255,.13);border-color:rgba(0,191,255,.32);box-shadow:0 4px 14px rgba(0,191,255,.08)}
+.settings-grid{gap:12px}.setting-item{min-height:64px;padding:12px 14px;border:1px solid rgba(0,191,255,.12);border-radius:13px;background:rgba(255,255,255,.025);gap:12px}
+.light-mode .setting-item{background:rgba(255,255,255,.65);border-color:rgba(0,128,255,.12)}
+.btn{min-height:42px;border-radius:11px;font-weight:600}.btn-primary{min-height:56px;border-radius:14px;background:linear-gradient(105deg,rgba(0,145,220,.95),rgba(125,65,190,.95));border:1px solid rgba(105,205,255,.48);box-shadow:0 8px 24px rgba(0,145,220,.18)}
+.btn-primary:not(:disabled):hover{background:linear-gradient(105deg,#00a5eb,#914bd2);box-shadow:0 12px 28px rgba(0,145,220,.26);transform:translateY(-1px)}
+.info-box{border-radius:14px;padding:15px 17px;line-height:1.9}.error-message{min-height:1.4rem}.toggle-switch{flex:0 0 57px}.toggle-switch input:focus-visible+.slider{outline:2px solid var(--neon-blue);outline-offset:3px}
+.modal-content{border-radius:18px}
+#menuOverlay{position:fixed;inset:0;z-index:11000;background:rgba(1,5,18,.68);backdrop-filter:blur(5px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease}
+#menuOverlay.is-open{opacity:1;visibility:visible;pointer-events:auto}
+#mobileMenu{position:fixed;z-index:11001;top:0;right:0;width:min(86vw,340px);height:100dvh;overflow-y:auto;padding:24px 20px;background:rgba(5,12,31,.97);color:#e2e8f0;border-left:1px solid rgba(0,191,255,.25);box-shadow:-18px 0 50px rgba(0,0,0,.3);transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility .28s ease}
+#mobileMenu.is-open{transform:translateX(0);visibility:visible}.light-mode #mobileMenu{background:rgba(248,250,255,.98);color:#1e293b}
+.studio-menu-heading{display:flex;align-items:center;justify-content:space-between;padding-bottom:17px;margin-bottom:18px;border-bottom:1px solid rgba(0,191,255,.2);font-size:1.1rem;font-weight:800;color:var(--neon-blue)}
+#closeMenuBtn{width:38px;height:38px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:inherit;cursor:pointer}
+.studio-menu-list{display:grid;gap:7px;list-style:none}.studio-menu-list a{display:flex;align-items:center;gap:13px;min-height:46px;padding:10px 12px;border:1px solid transparent;border-radius:11px;color:inherit;text-decoration:none;transition:.2s ease}
+.studio-menu-list a i{width:20px;text-align:center;color:var(--neon-blue)}.studio-menu-list a:hover{background:rgba(0,191,255,.09);border-color:rgba(0,191,255,.2);color:var(--neon-blue)}
+body.studio-menu-open{overflow:hidden}
+@media(max-width:768px){.studio-header{margin:-1rem -1rem 1.2rem;padding:10px 12px;min-height:66px}.studio-brand-caption{font-size:.66rem}#roomCreationSection{padding:16px}.setting-item{padding:11px 12px}.btn-primary{min-height:54px}}
+@media(max-width:600px){.container{padding:.65rem!important}.studio-header{margin:-.65rem -.65rem 1rem;border-radius:18px 18px 0 0}.studio-logo{width:36px;height:36px;flex-basis:36px}.studio-logo img{width:28px;height:28px}.studio-brand-name{font-size:1.08rem}.studio-brand-caption{font-size:.6rem}.studio-header-actions{gap:7px!important}.studio-header .btn{width:38px;height:38px;min-height:38px}#roomCreationSection{padding:13px;border-radius:15px}#advancedSettingsDetails{padding:12px!important}.tab-buttons{gap:6px}.tab-button{flex-basis:calc(50% - 6px);font-size:.8rem}.setting-item{min-height:58px}.info-box{padding:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
     <!-- Loading Overlay -->
@@ -788,18 +832,16 @@
     <!-- Main Container -->
     <div id="appContainer" class="container mx-auto p-6 max-w-2xl w-full">
         <!-- Header -->
-        <header class="flex justify-between items-center mb-6">
-            <div class="flex items-center">
-                <h1 id="mainTitle" class="text-3xl font-bold">استودیو RemoteVM</h1>
+        <header class="studio-header flex justify-between items-center mb-6">
+            <div class="studio-brand flex items-center">
+                <a class="studio-logo" href="https://remotevm.ir" target="_blank" rel="noopener noreferrer" aria-label="وب‌سایت RemoteVM"><img src="favicon.png" alt="" width="38" height="38"></a>
+                <div class="studio-brand-copy"><span class="studio-brand-name">R.V.M</span><span class="studio-brand-caption">استودیو انتقال تصویر</span></div>
                 <span id="statusIndicator" class="status-indicator status-inactive" role="status" aria-label="وضعیت اتصال"></span>
             </div>
-            <div class="flex items-center gap-4">
-                <button id="themeToggle" class="btn p-2" title="تغییر تم" aria-label="تغییر تم رنگی">
-                    <i class="fas fa-moon" aria-hidden="true"></i>
-                </button>
-                <button id="helpButton" class="btn p-2" title="راهنما" aria-label="نمایش راهنما">
-                    <i class="fas fa-question-circle" aria-hidden="true"></i>
-                </button>
+            <div class="studio-header-actions flex items-center gap-3">
+                <button id="themeToggle" class="btn p-2" title="تغییر تم" aria-label="تغییر تم رنگی"><i class="fas fa-moon" aria-hidden="true"></i></button>
+                <button id="helpButton" class="btn p-2" title="راهنما" aria-label="نمایش راهنما"><i class="fas fa-question-circle" aria-hidden="true"></i></button>
+                <button id="menuToggle" class="btn p-2 studio-menu-toggle" type="button" aria-label="باز کردن منو" aria-controls="mobileMenu" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
             </div>
         </header>
         
@@ -3018,5 +3060,37 @@ modal-backdrop hidden" role="dialog" aria-labelledby="confirmModalTitle" aria-mo
 
     })();
     </script>
+
+<!-- RemoteVM navigation drawer, placed outside #appContainer to avoid clipping -->
+<div id="menuOverlay" aria-hidden="true"></div>
+<nav id="mobileMenu" aria-label="منوی اصلی" aria-hidden="true" inert>
+ <div class="studio-menu-heading"><span>منوی RemoteVM</span><button id="closeMenuBtn" type="button" aria-label="بستن منو"><i class="fas fa-times" aria-hidden="true"></i></button></div>
+ <ul class="studio-menu-list">
+  <li><a href="https://remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-home"></i> خانه</a></li>
+  <li><a href="https://remotevm.ir/remotevm-tut.html" target="_blank" rel="noopener noreferrer"><i class="fas fa-book"></i> راهنما</a></li>
+  <li><a href="https://call.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-video"></i> تماس تصویری</a></li>
+  <li><a href="https://room.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-users-cog"></i> استودیو RemoteVM</a></li>
+  <li><a href="https://seccam.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye"></i> Security Cam</a></li>
+  <li><a href="https://class.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-chalkboard-teacher"></i> کلاس آنلاین</a></li>
+  <li><a href="https://linkgen.remotevm.ir/" target="_blank" rel="noopener noreferrer"><i class="fas fa-sliders-h"></i> مولد لینک</a></li>
+  <li><a href="https://remotevm.ir/product" target="_blank" rel="noopener noreferrer"><i class="fas fa-box-open"></i> محصولات</a></li>
+  <li><a href="https://about.remotevm.ir" target="_blank" rel="noopener noreferrer"><i class="fas fa-info-circle"></i> درباره ما</a></li>
+ </ul>
+</nav>
+<script>
+(() => {
+ const toggle=document.getElementById('menuToggle'),menu=document.getElementById('mobileMenu');
+ const overlay=document.getElementById('menuOverlay'),close=document.getElementById('closeMenuBtn');
+ if(!toggle||!menu||!overlay||!close)return;
+ let previousFocus=null;
+ const open=()=>{previousFocus=document.activeElement;menu.inert=false;menu.setAttribute('aria-hidden','false');overlay.setAttribute('aria-hidden','false');menu.classList.add('is-open');overlay.classList.add('is-open');document.body.classList.add('studio-menu-open');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','بستن منو');close.focus()};
+ const shut=()=>{menu.classList.remove('is-open');overlay.classList.remove('is-open');document.body.classList.remove('studio-menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','باز کردن منو');menu.setAttribute('aria-hidden','true');overlay.setAttribute('aria-hidden','true');menu.inert=true;if(previousFocus&&previousFocus.focus)previousFocus.focus()};
+ toggle.addEventListener('click',()=>toggle.getAttribute('aria-expanded')==='true'?shut():open());
+ close.addEventListener('click',shut);overlay.addEventListener('click',shut);
+ menu.addEventListener('click',e=>{if(e.target.closest('a'))shut()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true')shut();if(e.key==='Tab'&&toggle.getAttribute('aria-expanded')==='true'){const els=[...menu.querySelectorAll('a[href],button:not([disabled])')];if(!els.length)return;const first=els[0],last=els[els.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+})();
+</script>
+
 </body>
 </html>
